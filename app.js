@@ -1,91 +1,91 @@
 const COMMISSIONS = [
   {
-    id: 'montecito',
+    id: 'santa-monica-seasons',
     category: 'mediterranean',
-    title: 'Villa Calafia Courtyard Estate',
-    location: 'Montecito · Santa Barbara County, CA',
-    tag: 'Mediterranean Revival',
-    scale: '1:100 · 8.4" Plinth',
-    image: 'assets/commissions/montecito-villa-calafia.jpg',
-    plaque: '405 TORO CANYON • VILLA CALAFIA',
-    notes: 'Reconstructed from aerial orthophotos and listing elevations: hand-toned clay barrel tile roofs, arched loggias, tiered limestone courtyard fountain, and manicured Italian cypress and olive grove.'
-  },
-  {
-    id: 'hollywood-hills',
-    category: 'midcentury',
-    title: 'Laurel Canyon Post-and-Beam Pavilion',
-    location: 'Hollywood Hills · Los Angeles, CA',
-    tag: 'Mid-Century Modern',
-    scale: '1:100 · 8.2" Plinth',
-    image: 'assets/commissions/hollywood-hills-midcentury.jpg',
-    plaque: '8559 EDWIN DRIVE • LOS ANGELES',
-    notes: 'Low-slung gabled roof with exposed ridge beams, stacked canyon stonework, warm glazed interior apertures, cantilevered entry steps, and specimen California olive trees.'
-  },
-  {
-    id: 'laguna-beach',
-    category: 'coastal',
-    title: 'South Laguna Coastal Turret Residence',
-    location: 'Laguna Beach · Orange County, CA',
-    tag: 'Coastal French-Tudor',
-    scale: '1:100 · 8.0" Plinth',
-    image: 'assets/commissions/laguna-sea-castle.jpg',
-    plaque: '31971 COAST HWY • SEA CASTLE',
-    notes: 'Iconic oceanfront landmark featuring a conical shingled stone turret with copper finial, half-timbered gables, flower-box dormers, and coastal palm landscaping.'
-  },
-  {
-    id: 'san-clemente',
-    category: 'coastal',
-    title: 'Paseo De Cristobal Bluff Villa',
-    location: 'San Clemente · Orange County, CA',
-    tag: 'Spanish Colonial',
-    scale: '1:100 · 8.5" Plinth',
-    image: 'assets/commissions/san-clemente-villa.jpg',
-    plaque: '342 W PASEO DE CRISTOBAL',
-    notes: 'Two-story coastal Spanish villa with wrought-iron second-floor balcony, brick-pillared rooftop belvedere, courtyard water feature, and miniature woven patio lounge seating.'
-  },
-  {
-    id: 'palos-verdes',
-    category: 'mediterranean',
-    title: 'Paseo Del Mar Blufftop Estate',
-    location: 'Palos Verdes Estates · Los Angeles, CA',
-    tag: 'Classical Mediterranean',
-    scale: '1:100 · 8.8" Plinth',
-    image: 'assets/commissions/palos-verdes-estate.jpg',
-    plaque: '612 PASEO DEL MAR • PALOS VERDES',
-    notes: 'Grand columned entry portico with curved stone balustrade, travertine pool terrace with miniature resort umbrellas, outdoor dining pavilion, and mature coastal live oak.'
-  },
-  {
-    id: 'la-jolla',
-    category: 'coastal',
-    title: 'Roseland Courtyard & Pool Pavilion',
-    location: 'La Jolla · San Diego, CA',
-    tag: 'Coastal Resort Villa',
-    scale: '1:100 · 8.3" Plinth',
-    image: 'assets/commissions/la-jolla-courtyard.jpg',
-    plaque: '7970 ROSELAND DR • LA JOLLA',
-    notes: 'Indoor-outdoor courtyard study highlighting translucent UV-cured pool water, submerged Baja tanning shelf loungers, outdoor sectional, and red clay roof tiles.'
-  },
-  {
-    id: 'santa-monica',
-    category: 'mediterranean',
-    title: 'North of Montana Spanish Residence',
+    title: 'North of Montana Spanish Villa (4-Season Cycle)',
     location: 'Santa Monica · Westside Los Angeles, CA',
-    tag: 'Spanish Revival',
-    scale: '1:100 · 8.0" Plinth',
-    image: 'assets/commissions/santa-monica-spanish.jpg',
+    tag: 'Spanish Revival · 4 Seasons',
+    scale: '7.3" FAS Walnut · Bevel Mat',
+    image: 'assets/portraits/portrait_hero_four_seasons.jpg',
     plaque: '423 22ND STREET · SANTA MONICA',
-    notes: 'Commissioned as a 20-year seller legacy keepsake: crisp white smooth stucco, terracotta barrel tiles, wrought-iron Juliet balcony, stone entry walk, and flanking shade trees.'
+    notes: 'Shown in Winter Holiday Dusk with warm amber windows alongside its pre-loaded Spring Blossom, Summer Sunlight, and Golden Autumn watercolor studies — shifting quietly offline across the calendar year.'
   },
   {
-    id: 'manhattan-beach',
-    category: 'midcentury',
-    title: 'Tree Section Contemporary Residence',
-    location: 'Manhattan Beach · South Bay, CA',
+    id: 'palo-alto-craftsman',
+    category: 'heritage',
+    title: '1918 Midtown Wisteria Craftsman Estate',
+    location: 'Palo Alto · Silicon Valley, CA',
+    tag: 'Historic Craftsman',
+    scale: '7.3" FAS Walnut · Bevel Mat',
+    image: 'assets/portraits/portrait_3005_cowper.jpg',
+    plaque: '3005 COWPER STREET · PALO ALTO',
+    notes: 'Pen-and-wash study capturing the elevated lavender wisteria porch, exposed 1918 rafter tails, sunlit enclosed sunroom, and orchard trees on zero-glare cotton-textured pigment display paper.'
+  },
+  {
+    id: 'santa-barbara-farmhouse',
+    category: 'heritage',
+    title: 'Rattlesnake Preserve Modern Farmhouse',
+    location: 'Santa Barbara · Santa Barbara County, CA',
+    tag: 'Rustic-Modern Farmhouse',
+    scale: '7.3" FAS Walnut · Bevel Mat',
+    image: 'assets/portraits/portrait_2243_las_canoas.jpg',
+    plaque: '2243 LAS CANOAS ROAD · SANTA BARBARA',
+    notes: 'Architect-designed Santa Barbara farmhouse rendered in soft botanical washes: white board-and-batten siding, standing-seam dark metal roof, hewn timber porch beams, and coastal live oaks.'
+  },
+  {
+    id: 'encinitas-ocean-knoll',
+    category: 'coastal',
+    title: 'Ocean Knoll Cul-de-Sac Contemporary',
+    location: 'Encinitas · North County San Diego, CA',
     tag: 'Coastal Contemporary',
-    scale: '1:100 · 7.9" Plinth',
-    image: 'assets/commissions/manhattan-beach-modern.jpg',
-    plaque: '657 27TH STREET • EST. NOV 2026',
-    notes: 'Clean coastal contemporary massing with charcoal architectural trim, recessed entry lanterns, second-story ironwork balcony, and custom facade house numbering.'
+    scale: '7.3" FAS Walnut · Bevel Mat',
+    image: 'assets/portraits/portrait_832_conestoga.jpg',
+    plaque: '832 CONESTOGA COURT · ENCINITAS',
+    notes: 'Warm microcement stucco, reclaimed wood soffit accents, matte black architectural glazing, and coastal olive landscaping — unboxes live at the closing table with zero cords or Wi-Fi setup.'
+  },
+  {
+    id: 'encino-mediterranean',
+    category: 'mediterranean',
+    title: 'Ventura Enclave Stone & Vine Residence',
+    location: 'Encino · San Fernando Valley, CA',
+    tag: 'Modern Mediterranean',
+    scale: '7.3" FAS Walnut · Bevel Mat',
+    image: 'assets/portraits/portrait_4761_firmament.jpg',
+    plaque: '4761 FIRMAMENT AVENUE · ENCINO',
+    notes: 'Soaring double-height entry, natural stone facade softened by creeping green vines, terracotta barrel tiles, and arched glazing framed in hand-oiled American black walnut.'
+  },
+  {
+    id: 'el-dorado-hills-villa',
+    category: 'mediterranean',
+    title: 'Folsom Lakeview Hillside Villa',
+    location: 'El Dorado Hills · Northern California',
+    tag: 'Mediterranean Estate',
+    scale: '7.3" FAS Walnut · Bevel Mat',
+    image: 'assets/portraits/portrait_4610_gresham.jpg',
+    plaque: '4610 GRESHAM DRIVE · EL DORADO HILLS',
+    notes: 'Grand stone entry staircase, warm ochre-cream stucco, clay barrel roof tiles, and mature cypress and oak canopy — paired with dual laser-engraved C260 brushed brass dedication plates.'
+  },
+  {
+    id: 'pacific-beach-hillside',
+    category: 'coastal',
+    title: 'Mission Bay Panoramic View Residence',
+    location: 'Pacific Beach · San Diego, CA',
+    tag: 'Coastal View Modern',
+    scale: '7.3" FAS Walnut · Bevel Mat',
+    image: 'assets/portraits/portrait_2481_lamarque.jpg',
+    plaque: '2481 LA MARQUE STREET · SAN DIEGO',
+    notes: 'Two-level coastal hillside study highlighting cantilevered glass view decks, warm cedar balcony ceilings, crisp white stucco, and distant Pacific horizon washes.'
+  },
+  {
+    id: 'manhattan-beach-tree',
+    category: 'coastal',
+    title: 'Tree Section Storybook Coastal Residence',
+    location: 'Manhattan Beach · South Bay, CA',
+    tag: 'Tree Section Coastal',
+    scale: '7.3" FAS Walnut · Bevel Mat',
+    image: 'assets/portraits/portrait_2921_poinsettia.jpg',
+    plaque: '2921 N POINSETTIA AVE · MANHATTAN BEACH',
+    notes: 'Crisp white coastal clapboard, warm timber front door, upper sun deck, and manicured boxwood hedges — crafted for memorable buyer closings and first-holiday housewarmings.'
   }
 ];
 
@@ -93,7 +93,7 @@ const HERO_SLIDES = [
   COMMISSIONS[0],
   COMMISSIONS[1],
   COMMISSIONS[2],
-  COMMISSIONS[4]
+  COMMISSIONS[3]
 ];
 
 const STUDIO_ENDPOINTS = {
@@ -173,6 +173,7 @@ function initStudioTelemetry() {
     if (noTrack) return;
     const payload = {
       event: eventType,
+      edition: 'four_season_walnut_portrait',
       sid: sessionData.sid,
       ts: new Date().toISOString(),
       ref: refSlug || undefined,
@@ -204,8 +205,8 @@ function initStudioTelemetry() {
     sessionData.pageViewed = true;
     saveSession();
     const visitTitle = refSlug
-      ? `Broker Visit [${refSlug}]`
-      : `Site Visit (${Intl.DateTimeFormat().resolvedOptions().timeZone || 'web'})`;
+      ? `Broker Visit [Portrait · ${refSlug}]`
+      : `Site Visit [Portrait] (${Intl.DateTimeFormat().resolvedOptions().timeZone || 'web'})`;
     emitBeacon('page_view', { path: window.location.pathname + window.location.hash }, visitTitle);
     if (refSlug) {
       trackGcEvent(`lead-visit/${refSlug}`, `Lead Visit: ${refSlug}`);
@@ -246,7 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
       heroImg.style.opacity = '0.35';
       setTimeout(() => {
         heroImg.src = slide.image;
-        heroImg.alt = `${slide.title} — 1:100 Bespoke Architectural Scale Model`;
+        heroImg.alt = `${slide.title} — Four-Season Living Architectural Portrait`;
         heroBadge.textContent = `${slide.tag} · ${slide.scale}`;
         heroTitle.textContent = slide.title;
         heroMeta.textContent = slide.location;
@@ -267,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
     galleryGrid.innerHTML = items.map(item => `
       <article class="commission-card" data-id="${item.id}" tabindex="0" role="button" aria-label="Inspect ${item.title}">
         <div class="commission-img">
-          <img src="${item.image}" alt="${item.title} — 1:100 Architectural Scale Model on American Black Walnut" loading="lazy" />
+          <img src="${item.image}" alt="${item.title} — Four-Season Architectural Portrait in American Black Walnut" loading="lazy" />
           <span class="commission-tag">${item.tag}</span>
         </div>
         <div class="commission-body">
@@ -332,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tracker.emitBeacon(
       'commission_inspect',
       { study: item.id, title: item.title },
-      `Inspected Study: ${item.title}`
+      `Inspected Portrait: ${item.title}`
     );
 
     lbImg.src = item.image;
@@ -362,7 +363,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   lbRequestBtn.addEventListener('click', () => {
     closeLightbox();
-    tracker.trackGcEvent('cta-lightbox-request-proof', 'Lightbox CTA -> Request Proof');
+    tracker.trackGcEvent('cta-lightbox-request-proof', 'Lightbox CTA -> Request 4-Season Proof');
     document.getElementById('commission').scrollIntoView({ behavior: 'smooth' });
     setTimeout(() => document.getElementById('propAddress')?.focus(), 450);
   });
@@ -402,7 +403,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   frontInput?.addEventListener('input', () => {
     const val = frontInput.value.trim();
-    frontPreview.textContent = val || '1517 FALLING STAR AVE • EST. NOV 2026';
+    frontPreview.textContent = val || '832 CONESTOGA COURT • ENCINITAS';
     if (plaqueFormInput && !plaqueManuallyEditedInForm) {
       plaqueFormInput.value = val;
     }
@@ -432,7 +433,7 @@ document.addEventListener('DOMContentLoaded', () => {
       nameEl.value = uVal.replace(/^compliments\s+of\s+/i, '').trim();
     }
 
-    tracker.trackGcEvent('cta-plaque-to-proof', 'Plaque Studio -> Apply to Proof');
+    tracker.trackGcEvent('cta-plaque-to-proof', 'Plaque Studio -> Apply to 4-Season Proof');
     document.getElementById('commission')?.scrollIntoView({ behavior: 'smooth' });
     setTimeout(() => {
       const nextFocus = !addrEl?.value.trim()
@@ -461,9 +462,9 @@ document.addEventListener('DOMContentLoaded', () => {
               'viewedPricing',
               'pricing_view',
               'scroll-pricing-section',
-              'Viewed $299 Pricing & Proof Form',
+              'Viewed $299 4-Season Pricing & Proof Form',
               {},
-              'Scrolled to $299 Pricing & Form'
+              'Scrolled to $299 4-Season Pricing & Form'
             );
             obs.disconnect();
           }
@@ -474,7 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
     obs.observe(commissionSection);
   }
 
-  // 7. Instant 360° Digital Proof Submission (Replaces broken mailto:)
+  // 7. Instant 4-Season Watercolor Proof Submission
   const form = document.getElementById('proofRequestForm');
   const submitBtn = document.getElementById('submitProofBtn');
   const copyToast = document.getElementById('copyToast');
@@ -490,9 +491,9 @@ document.addEventListener('DOMContentLoaded', () => {
       'startedForm',
       'form_start',
       'form-started',
-      'Started Filling 360 Proof Form',
+      'Started Filling 4-Season Proof Form',
       {},
-      'Broker Started Filling Proof Form'
+      'Broker Started Filling 4-Season Proof Form'
     );
   });
 
@@ -518,10 +519,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const address = document.getElementById('propAddress')?.value.trim() || '';
     const agentContact = document.getElementById('agentContact')?.value.trim() || '';
     const agentName = document.getElementById('agentName')?.value.trim() || '';
-    const occasion = document.getElementById('giftOccasion')?.value || 'Buyer Closing Keepsake';
+    const occasion = document.getElementById('giftOccasion')?.value || 'Buyer Closing Portrait ($299 · 7.3" Walnut)';
     const inscription =
       document.getElementById('plaqueInscription')?.value.trim() ||
-      'Standard Street Address + Closing Month/Year';
+      'Standard Street Address + City';
     const notes = document.getElementById('specialNotes')?.value.trim() || '';
 
     if (!address || !agentContact || !agentName) return;
@@ -531,20 +532,21 @@ document.addEventListener('DOMContentLoaded', () => {
     submitBtn.textContent = 'Submitting Studio Brief…';
 
     const emailPayload = {
-      _subject: `360° Proof Request — ${address} (${agentName})`,
+      _subject: `4-Season Portrait Proof Request — ${address} (${agentName})`,
       _template: 'table',
       _captcha: 'false',
+      Product_Line: 'Four-Season Living Architectural Portrait (Black Walnut & Brass)',
       Property_Address: address,
       Agent_Contact: agentContact,
       Agent_Name_Brokerage: agentName,
-      Commission_Type: occasion,
+      Edition_And_Occasion: occasion,
       Front_Brass_Plaque: inscription,
-      Underside_Attribution: `Compliments of ${agentName}`,
-      Architectural_Notes: notes || 'None specified',
+      Reverse_Attribution: `Compliments of ${agentName}`,
+      Closing_Date_Or_Notes: notes || 'None specified',
       Attribution_Ref: tracker.sessionData.refSlug || 'direct',
       UTM_Source: tracker.sessionData.utmSource || 'none',
       Referrer: tracker.sessionData.initialReferrer || 'direct',
-      Inspected_Portfolio_Models:
+      Inspected_Portfolio_Studies:
         tracker.sessionData.inspectedModels.join(', ') || lastInspectedStudy || 'none',
       Plaque_Studio_Draft:
         [tracker.sessionData.plaqueFrontDraft, tracker.sessionData.plaqueUnderDraft]
@@ -558,9 +560,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const ntfyQuery = new URLSearchParams({
-      title: `NEW 360 PROOF REQUEST: ${address}`,
+      title: `NEW 4-SEASON PORTRAIT PROOF: ${address}`,
       priority: 'high',
-      tags: 'house,tada'
+      tags: 'framed_picture,tada'
     });
 
     const [formSubmitRes, ntfyRes] = await Promise.allSettled([
@@ -591,21 +593,21 @@ document.addEventListener('DOMContentLoaded', () => {
     submitBtn.innerHTML = originalBtnHtml;
 
     if (formOk || backupOk) {
-      tracker.trackGcEvent('proof-request-submitted', `Proof Submitted: ${address}`);
+      tracker.trackGcEvent('proof-request-submitted', `4-Season Proof Submitted: ${address}`);
       if (confirmAddressVal) confirmAddressVal.textContent = address;
       if (confirmContactVal) confirmContactVal.textContent = agentContact;
       if (formContainer) formContainer.hidden = true;
       if (successBox) successBox.hidden = false;
       document.getElementById('commission')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } else {
-      const briefText = `To: evan@hearthscalestudio.com\nSubject: 360° Proof Request — ${address}\n\nProperty: ${address}\nContact: ${agentContact}\nAgent: ${agentName}\nOccasion: ${occasion}\nPlaque: ${inscription}\nNotes: ${notes}`;
+      const briefText = `To: evan@hearthscalestudio.com\nSubject: 4-Season Portrait Proof Request — ${address}\n\nProperty: ${address}\nContact: ${agentContact}\nAgent: ${agentName}\nEdition: ${occasion}\nPlaque: ${inscription}\nNotes: ${notes}`;
       try {
         await navigator.clipboard.writeText(briefText);
       } catch {
         // ignore clipboard error
       }
       copyToast.textContent =
-        'Connection interrupted — we copied your commission brief to clipboard. Please email it directly to evan@hearthscalestudio.com.';
+        'Connection interrupted — we copied your studio brief to clipboard. Please email it directly to evan@hearthscalestudio.com.';
       copyToast.classList.add('visible', 'error');
     }
   });
