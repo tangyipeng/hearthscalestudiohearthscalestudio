@@ -2,10 +2,10 @@ const COMMISSIONS = [
   {
     id: 'santa-monica-seasons',
     category: 'mediterranean',
-    title: 'North of Montana Spanish Villa (4-Season Cycle)',
-    location: 'Santa Monica · Westside Los Angeles, CA',
-    tag: 'Spanish Revival · 4 Seasons',
-    scale: '7.3" FAS Walnut · Bevel Mat',
+    title: 'Santa Monica Spanish Villa',
+    location: '423 22nd Street · Santa Monica, CA',
+    tag: '4-Season Cycle',
+    scale: '7.3" FAS Black Walnut',
     image: 'assets/portraits/portrait_hero_four_seasons.jpg',
     plaque: '423 22ND STREET · SANTA MONICA',
     notes: 'Shown in Winter Holiday Dusk with warm amber windows alongside its pre-loaded Spring Blossom, Summer Sunlight, and Golden Autumn watercolor studies — shifting quietly offline across the calendar year.'
@@ -13,10 +13,10 @@ const COMMISSIONS = [
   {
     id: 'palo-alto-craftsman',
     category: 'heritage',
-    title: '1918 Midtown Wisteria Craftsman Estate',
-    location: 'Palo Alto · Silicon Valley, CA',
+    title: '1918 Midtown Wisteria Craftsman',
+    location: '3005 Cowper Street · Palo Alto, CA',
     tag: 'Historic Craftsman',
-    scale: '7.3" FAS Walnut · Bevel Mat',
+    scale: '7.3" FAS Black Walnut',
     image: 'assets/portraits/portrait_3005_cowper.jpg',
     plaque: '3005 COWPER STREET · PALO ALTO',
     notes: 'Pen-and-wash study capturing the elevated lavender wisteria porch, exposed 1918 rafter tails, sunlit enclosed sunroom, and orchard trees on zero-glare cotton-textured pigment display paper.'
@@ -24,10 +24,10 @@ const COMMISSIONS = [
   {
     id: 'santa-barbara-farmhouse',
     category: 'heritage',
-    title: 'Rattlesnake Preserve Modern Farmhouse',
-    location: 'Santa Barbara · Santa Barbara County, CA',
-    tag: 'Rustic-Modern Farmhouse',
-    scale: '7.3" FAS Walnut · Bevel Mat',
+    title: 'Rattlesnake Preserve Farmhouse',
+    location: '2243 Las Canoas Rd · Santa Barbara, CA',
+    tag: 'Modern Farmhouse',
+    scale: '7.3" FAS Black Walnut',
     image: 'assets/portraits/portrait_2243_las_canoas.jpg',
     plaque: '2243 LAS CANOAS ROAD · SANTA BARBARA',
     notes: 'Architect-designed Santa Barbara farmhouse rendered in soft botanical washes: white board-and-batten siding, standing-seam dark metal roof, hewn timber porch beams, and coastal live oaks.'
@@ -36,9 +36,9 @@ const COMMISSIONS = [
     id: 'encinitas-ocean-knoll',
     category: 'coastal',
     title: 'Ocean Knoll Cul-de-Sac Contemporary',
-    location: 'Encinitas · North County San Diego, CA',
+    location: '832 Conestoga Court · Encinitas, CA',
     tag: 'Coastal Contemporary',
-    scale: '7.3" FAS Walnut · Bevel Mat',
+    scale: '7.3" FAS Black Walnut',
     image: 'assets/portraits/portrait_832_conestoga.jpg',
     plaque: '832 CONESTOGA COURT · ENCINITAS',
     notes: 'Warm microcement stucco, reclaimed wood soffit accents, matte black architectural glazing, and coastal olive landscaping — unboxes live at the closing table with zero cords or Wi-Fi setup.'
