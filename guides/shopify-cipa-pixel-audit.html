@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopify CIPA Pixel Audit Guide (2026): Check Meta, TikTok &amp; Clarity After "Reject All" — TagProof</title>
+  <meta name="description" content="Step-by-step 2026 technical guide to auditing a Shopify store for California CIPA §631/§638.51 tracking-pixel leaks across Cold Load, Sec-GPC: 1, and Reject All + Reload." />
+  <link rel="canonical" href="https://audit.hearthscalestudio.com/guides/shopify-cipa-pixel-audit.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .article { max-width: 820px; margin: 42px auto 64px; }
+    .article h1 { font-size: clamp(26px, 3.8vw, 38px); }
+    .article h2 { font-size: 20px; margin: 28px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .article p, .article li { color: #cbd5e1; font-size: 15px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 16px; color: #f8fafc; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why do Shopify stores with a cookie banner still receive CIPA pixel demand letters?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most Shopify cookie banners only render a UI prompt while legacy Meta Pixel, TikTok Pixel, or Microsoft Clarity scripts remain hardcoded in theme.liquid or load inside Google Tag Manager before consent defaults lock to denied. In 2026 headless-browser audits, 77.8% of clickable Reject All banners still transmitted tracking pings after reload."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I check if my Shopify store honors California Sec-GPC: 1 and Reject All?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Test your product page across three isolated states: Cold Load (zero clicks), California Sec-GPC: 1 (navigator.globalPrivacyControl === true), and clicking Decline/Reject followed by a hard page reload while inspecting Chrome DevTools Network tab for facebook.com/tr, analytics.tiktok.com, clarity.ms, and g/collect. Automated 30-second verification is available at TagProof (audit.hearthscalestudio.com)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does using Elevar or Stape server-side tracking automatically prevent CIPA leaks?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. In an anonymized audit of 53 US Shopify stores, 30.2% used Elevar or Stape for Meta/GA4, yet client-side Microsoft Clarity, TikTok Pixel, Klaviyo onsite scripts, and chat widgets frequently continued firing in the browser after clicking Reject All."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span><span class="brand-name">TagProof</span><span class="brand-tag">HAR FORENSICS</span></a>
+      <nav class="nav">
+        <a href="/">Run Free 30s Audit</a>
+        <a href="/benchmarks/2026-pixel-cmp-ada-audit.html">2026 Benchmark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article">
+    <div class="eyebrow">2026 Shopify Technical Guide &middot; CIPA §631 &amp; Privacy Verification</div>
+    <h1>How to Audit a Shopify Store for CIPA Pixel Leaks &amp; "Reject All" Failures</h1>
+    <p class="lead">
+      Installing a Shopify cookie banner app does not guarantee Meta Pixel, TikTok Pixel, or Microsoft Clarity stop firing. Here is how to verify your storefront in the browser Network tab across all 3 required privacy states.
+    </p>
+
+    <h2>Why Shopify Privacy Banners Fail Real Browser Tests</h2>
+    <ul>
+      <li><strong>Hardcoded scripts in <code>theme.liquid</code></strong>: Legacy <code>fbq()</code>, <code>ttq</code>, or Clarity tags placed outside Shopify's Customer Privacy API execute immediately on page load.</li>
+      <li><strong>GTM load-order race conditions</strong>: When <code>googletagmanager.com/gtm.js</code> loads earlier in <code>&lt;head&gt;</code> than your consent banner, tags set to <code>"Not set"</code> fire before consent locks to <code>denied</code>.</li>
+      <li><strong>Server-side proxy blindspots</strong>: Across 53 live US Shopify stores audited in 2026, <strong>30.2%</strong> routed Meta/GA4 through Elevar or Stape, yet client-side session replay (Clarity/Hotjar), TikTok, and Klaviyo scripts still leaked post-reject.</li>
+    </ul>
+
+    <h2>3-State Verification Checklist (DIY or Automated)</h2>
+    <ol>
+      <li><strong>State 1 — Cold Load</strong>: Open a product page in Chrome Incognito with DevTools Network open (<code>Preserve log</code> checked). Filter for <code>facebook.com/tr</code>, <code>analytics.tiktok.com</code>, <code>clarity.ms</code>, and <code>g/collect</code>.</li>
+      <li><strong>State 2 — California GPC (<code>Sec-GPC: 1</code>)</strong>: Test with HTTP header <code>Sec-GPC: 1</code> and <code>navigator.globalPrivacyControl = true</code>.</li>
+      <li><strong>State 3 — Click Decline / Reject All + Hard Reload</strong>: Click your banner's decline button, reload the page, and confirm zero ad or session-replay requests fire.</li>
+    </ol>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Why do Shopify stores with a cookie banner still receive CIPA pixel demand letters?</h3>
+      <p>Automated plaintiff scanners inspect raw network traffic on cold load and under California opt-out signals. If Meta Pixel, TikTok, Clarity, or a chat widget fires before consent — or keeps firing after clicking Reject All — the banner is treated as cosmetic only.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What is the cheapest one-time way to get Chrome DevTools <code>.har</code> evidence for my store?</h3>
+      <p>Instead of a $500–$2,500/mo enterprise privacy proxy, <a href="/">TagProof</a> runs an automated 3-state headless Chromium audit (Cold Load, <code>Sec-GPC: 1</code>, Reject All + Reload) free in 30 seconds, with an optional $39 one-time downloadable PDF + raw <code>.har</code> evidence &amp; developer fix pack.</p>
+    </div>
+
+    <div class="card" style="text-align:center;">
+      <h3 style="margin-top:0;">Audit your Shopify product page in 30 seconds</h3>
+      <p class="muted">Zero signup. Checks Cold Load, CA <code>Sec-GPC: 1</code>, Reject All + Reload, duplicate pixels, ADA buttons, and AI search bots.</p>
+      <a href="/" class="btn btn-primary">Run Free Shopify Pixel Audit &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Automated public browser observation only. Not legal advice. &middot; <a href="/guides/hipaa-clinic-pixel-audit.html">HIPAA Clinic Guide</a> &middot; <a href="/guides/accessibe-userway-ada-audit.html">ADA Overlay Guide</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "";
+      var base = isLocal ? "" : "https://unwoven-pretender-tidal.ngrok-free.dev";
+      fetch(base + "/api/event", { method: "POST", headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" }, body: JSON.stringify({ event: "page_view", page: location.hostname + location.pathname, referrer: document.referrer || "" }), keepalive: true }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>

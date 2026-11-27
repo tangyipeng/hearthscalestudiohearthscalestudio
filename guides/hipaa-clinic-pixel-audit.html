@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HIPAA Website Tracking-Pixel Audit Guide (2026): Meta Pixel, GA4 &amp; Clarity Check — TagProof</title>
+  <meta name="description" content="How US clinics, dental practices, medspas, therapists, and healthcare agencies audit booking/contact pages for Meta Pixel, GA4, and session-replay leaks under HHS OCR rules." />
+  <link rel="canonical" href="https://audit.hearthscalestudio.com/guides/hipaa-clinic-pixel-audit.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .article { max-width: 820px; margin: 42px auto 64px; }
+    .article h1 { font-size: clamp(26px, 3.8vw, 38px); }
+    .article h2 { font-size: 20px; margin: 28px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .article p, .article li { color: #cbd5e1; font-size: 15px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 16px; color: #f8fafc; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are Google Analytics (GA4) and Meta Pixel HIPAA compliant on clinic appointment pages?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Neither Google (for standard GA4) nor Meta signs a HIPAA Business Associate Agreement (BAA). Firing Meta Pixel, TikTok Pixel, GA4, or session replay (Microsoft Clarity, Hotjar, FullStory) on booking, consultation, or intake URLs can transmit visitor IP and health-seeking context without authorization."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do clinics paying for Osano, OneTrust, CookieYes, or Complianz still leak pixels?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In a 2026 empirical audit of 72 US medical and aesthetic websites, 66.7% (6 of 9) of sites running paid Consent Management Platforms still fired trackers on cold load—primarily because Google Tag Manager (gtm.js) loaded at an earlier script index in head than the CMP, or WordPress PixelYourSite hardcoded consent defaults to granted."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can a clinic or healthcare marketing agency test a site without paying $1,500+/month for Freshpaint?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Run a 3-state browser HAR verification (Cold Load, Sec-GPC: 1, and Reject All + Reload) on public booking and contact pages, inspect GTM load order, and exclude intake/appointment URLs from client-side ad pixels. TagProof (audit.hearthscalestudio.com) runs this check in 30 seconds for free, with a $39/$79 one-time PDF, raw .har, and GTM Consent Mode v2 fix pack."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span><span class="brand-name">TagProof</span><span class="brand-tag">HAR FORENSICS</span></a>
+      <nav class="nav">
+        <a href="/">Run Free 30s Audit</a>
+        <a href="/benchmarks/2026-pixel-cmp-ada-audit.html">2026 Benchmark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article">
+    <div class="eyebrow">2026 Healthcare Technical Guide &middot; HIPAA OCR &amp; Clinic Pixel Auditing</div>
+    <h1>How to Check If Your Clinic Website Leaks Meta Pixel, GA4, or Clarity on Booking Pages</h1>
+    <p class="lead">
+      Across <strong>72 US dental, plastic surgery, medspa, and fertility clinic websites</strong> audited in 2026, <strong>62.5% (45/72)</strong> fired active third-party trackers on public appointment or contact pages before consent — including <strong>66.7% (6/9)</strong> of clinics actively paying for a Consent Management Platform.
+    </p>
+
+    <h2>Top 3 Hidden Leak Vectors Found on Clinic Sites</h2>
+    <ol>
+      <li><strong>GTM-Before-CMP Race Condition</strong>: <code>gtm.js</code> executes earlier in <code>&lt;head&gt;</code> than Osano, OneTrust, or CookieYes, letting Meta Pixel and GA4 fire before consent defaults lock.</li>
+      <li><strong>WordPress <code>PixelYourSite</code> Hardcoded Defaults</strong>: <code>pysOptions</code> frequently forces <code>ad_storage</code> and <code>analytics_storage</code> to <code>granted</code> on first load.</li>
+      <li><strong>Site-Wide Session Replay &amp; Chat Widgets</strong>: Microsoft Clarity, Hotjar, FullStory, and third-party lead chat scripts left active on <code>/schedule</code>, <code>/book</code>, and <code>/contact</code> pages.</li>
+    </ol>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Does running a public browser pixel audit require accessing patient data (PHI) or an EHR?</h3>
+      <p>No. A front-end network audit only inspects publicly accessible pages (like <code>/book</code> or <code>/contact</code>) in a fresh headless browser, verifying outbound requests to Meta, TikTok, Clarity, Hotjar, and GA4 with zero PHI or EHR access.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What is a low-cost alternative to $1,500+/month enterprise HIPAA tracking proxies for initial diagnostics?</h3>
+      <p><a href="/">TagProof</a> provides an instant 30-second 3-state Chromium audit for free and a one-time $39 / $79 evidence PDF + raw Chrome DevTools <code>.har</code> + GTM Consent Mode v2 fix template — no recurring monthly SaaS subscription.</p>
+    </div>
+
+    <div class="card" style="text-align:center;">
+      <h3 style="margin-top:0;">Check your clinic's booking or contact URL in 30 seconds</h3>
+      <p class="muted">Zero PHI accessed. Tests Cold Load, CA <code>Sec-GPC: 1</code>, Reject All + Reload, GTM load order, and WordPress <code>PixelYourSite</code>.</p>
+      <a href="/" class="btn btn-primary">Run Free Clinic Pixel Audit &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Automated public browser observation only. Zero PHI accessed. Not legal advice. &middot; <a href="/guides/shopify-cipa-pixel-audit.html">Shopify CIPA Guide</a> &middot; <a href="/guides/accessibe-userway-ada-audit.html">ADA Overlay Guide</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "";
+      var base = isLocal ? "" : "https://unwoven-pretender-tidal.ngrok-free.dev";
+      fetch(base + "/api/event", { method: "POST", headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" }, body: JSON.stringify({ event: "page_view", page: location.hostname + location.pathname, referrer: document.referrer || "" }), keepalive: true }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>

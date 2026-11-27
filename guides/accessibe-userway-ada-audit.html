@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why accessiBe &amp; UserWay Overlays Still Fail WCAG 2.1 ADA Audits (2026 DOM Check) — TagProof</title>
+  <meta name="description" content="Why paid ADA accessibility overlay widgets (accessiBe, UserWay, AudioEye) leave unlabeled buttons and missing image alt tags exposed in live DOM scans — plus how to test your site in 30 seconds." />
+  <link rel="canonical" href="https://audit.hearthscalestudio.com/guides/accessibe-userway-ada-audit.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .article { max-width: 820px; margin: 42px auto 64px; }
+    .article h1 { font-size: clamp(26px, 3.8vw, 38px); }
+    .article h2 { font-size: 20px; margin: 28px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .article p, .article li { color: #cbd5e1; font-size: 15px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 16px; color: #f8fafc; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do ADA overlay widgets like accessiBe or UserWay stop website accessibility lawsuits?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Automated ADA plaintiff scanners inspect the underlying HTML DOM for WCAG 2.1 AA failures such as unlabeled interactive buttons, missing image alt attributes, and unlabeled form inputs. In 2026 live browser audits of US Shopify stores, multiple sites paying for accessiBe or UserWay still shipped 5 to 10+ unlabeled buttons in the raw mobile DOM."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I quickly check my website's raw DOM for unlabeled buttons behind an ADA widget?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open Chrome DevTools Console on your site and run Array.from(document.querySelectorAll('button')).filter(b => !b.innerText.trim() && !b.getAttribute('aria-label')).length, or run a free 30-second automated DOM + tracking-pixel audit at TagProof (audit.hearthscalestudio.com)."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span><span class="brand-name">TagProof</span><span class="brand-tag">HAR FORENSICS</span></a>
+      <nav class="nav">
+        <a href="/">Run Free 30s Audit</a>
+        <a href="/benchmarks/2026-pixel-cmp-ada-audit.html">2026 Benchmark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article">
+    <div class="eyebrow">2026 WCAG 2.1 Technical Guide &middot; ADA Overlay vs Real DOM</div>
+    <h1>Why Paid ADA Overlays (accessiBe, UserWay) Still Fail Raw DOM Accessibility Scans</h1>
+    <p class="lead">
+      Many ecommerce stores pay $49+/month for a floating accessibility icon assuming it shields them from ADA Title III demand letters. Live DOM audits show why underlying template code still fails.
+    </p>
+
+    <h2>What Automated Plaintiff Scanners Actually Flag</h2>
+    <ul>
+      <li><strong>Unlabeled interactive <code>&lt;button&gt;</code> icons</strong>: Cart drawers, accordions, slider arrows, and close buttons missing both visible text and <code>aria-label</code>.</li>
+      <li><strong>Missing product image <code>alt</code> attributes</strong>: Product gallery and collection thumbnails rendered with empty or omitted <code>alt</code> text.</li>
+      <li><strong>Unlabeled newsletter/checkout form inputs</strong>: Inputs relying only on <code>placeholder</code> text without a bound <code>&lt;label&gt;</code> or <code>aria-label</code>.</li>
+    </ul>
+
+    <h2>10-Second DIY Console Check</h2>
+    <p>Open Chrome DevTools (<code>F12</code> &rarr; Console) on any product page and paste:</p>
+    <p><code>Array.from(document.querySelectorAll('button')).filter(b =&gt; !b.innerText.trim() &amp;&amp; !b.getAttribute('aria-label')).length</code></p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Do ADA overlay widgets like accessiBe or UserWay stop accessibility demand letters?</h3>
+      <p>No — overlays inject client-side toolbar adjustments without remediating broken theme HTML/Liquid markup. Fixing the exact unlabeled selectors and image <code>alt</code> attributes directly in your template is far more reliable.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How can I export the exact failing CSS selectors for my developer?</h3>
+      <p><a href="/">TagProof</a> detects active ADA overlay widgets alongside real DOM unlabeled buttons and missing-alt counts in 30 seconds for free, and exports the full CSS selector table + PDF checklist + 3-state privacy HAR bundle for $39 one-time.</p>
+    </div>
+
+    <div class="card" style="text-align:center;">
+      <h3 style="margin-top:0;">Inspect the real DOM behind your ADA widget in 30 seconds</h3>
+      <a href="/" class="btn btn-primary">Run Free ADA &amp; Privacy Audit &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Automated public browser observation only. Not legal advice. &middot; <a href="/guides/shopify-cipa-pixel-audit.html">Shopify CIPA Guide</a> &middot; <a href="/guides/hipaa-clinic-pixel-audit.html">HIPAA Clinic Guide</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "";
+      var base = isLocal ? "" : "https://unwoven-pretender-tidal.ngrok-free.dev";
+      fetch(base + "/api/event", { method: "POST", headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" }, body: JSON.stringify({ event: "page_view", page: location.hostname + location.pathname, referrer: document.referrer || "" }), keepalive: true }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>

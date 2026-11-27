@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Empirical Benchmark: Why Paid CMPs &amp; ADA Overlays Still Fail CIPA, HIPAA &amp; WCAG Audits — TagProof</title>
+  <meta name="description" content="First-party 3-state headless Chromium HAR &amp; DOM audit across 72 US medical/aesthetic sites and 53 US Shopify stores. 62.5% leaked trackers pre-consent, 77.8% of clickable Reject All banners still fired trackers on reload, and 66.7% of paid CMPs were bypassed." />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .article { max-width: 820px; margin: 42px auto 64px; }
+    .article h1 { font-size: clamp(26px, 3.8vw, 38px); }
+    .article h2 { font-size: 21px; margin: 30px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .article p, .article li { color: #cbd5e1; font-size: 15px; }
+    .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0; }
+    .bench-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13.5px; }
+    .bench-table th, .bench-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    .bench-table th { background: var(--surface-2); color: #f8fafc; }
+    @media (max-width: 720px) { .stat-row { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "2026 Empirical Benchmark: Why Paid Cookie Banners & ADA Overlays Still Fail CIPA, HIPAA & WCAG Browser Audits",
+    "datePublished": "2026-11-26",
+    "author": { "@type": "Organization", "name": "TagProof Independent Technical Audit Lab" },
+    "description": "Automated 3-state Playwright Chromium HAR benchmark across 72 US healthcare websites and 53 US Shopify stores."
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span><span class="brand-name">TagProof</span><span class="brand-tag">HAR FORENSICS</span></a>
+      <nav class="nav">
+        <a href="/">Run Free 30s Audit</a>
+        <a href="/#pricing">One-Time Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article">
+    <div class="eyebrow">2026 First-Party Empirical Study &middot; Anonymized Dataset (N = 125 Live US Sites)</div>
+    <h1>Why Paid Cookie Banners &amp; ADA Overlays Still Fail Real Browser Audits in 2026</h1>
+    <p class="lead">
+      We ran automated 3-state headless Chromium HAR captures (<strong>Cold Load</strong>, <strong>California <code>Sec-GPC: 1</code></strong>, and <strong>Clicking "Reject All" + Reload</strong>) alongside live DOM accessibility checks across <strong>72 US medical/aesthetic sites</strong> and <strong>53 live US Shopify stores</strong>.
+    </p>
+
+    <div class="stat-row">
+      <div class="kpi"><div class="kpi-val" style="color:#f87171;">62.5%</div><div class="kpi-lbl">Healthcare Sites Leaking (45/72)</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#f87171;">59.7%</div><div class="kpi-lbl">Ignored Sec-GPC: 1 (43/72)</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#fbbf24;">77.8%</div><div class="kpi-lbl">Leaked Post-Reject (7/9)</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#fbbf24;">66.7%</div><div class="kpi-lbl">Paid CMPs Bypassed (6/9)</div></div>
+    </div>
+
+    <h2>1. Key Technical Findings (Healthcare &amp; MedSpa Cohort, N = 72)</h2>
+    <ul>
+      <li><strong>Active Pre-Consent Trackers</strong>: 40 sites fired GA4 / Google Ads, 19 fired Meta Pixel (<code>facebook.com/tr</code>), 12 fired session replay (7 Microsoft Clarity, 3 FullStory, 2 Hotjar), 12 fired CallRail/call tracking, and 4 fired TikTok Pixel on public appointment or contact pages.</li>
+      <li><strong>Paid CMP Load-Order Race Conditions</strong>: Out of 9 sites with paid Consent Management Platforms installed (Osano, OneTrust, CookieYes, Complianz), <strong>6 were still bypassed</strong> — 4 due to Google Tag Manager (<code>gtm.js</code>) loading earlier in <code>&lt;head&gt;</code> than the CMP script, and 2 due to WordPress <code>PixelYourSite</code> hardcoding consent defaults to <code>granted</code>.</li>
+      <li><strong>"Reject All" Theater</strong>: Across 9 sites displaying a clickable opt-out / Reject All button, <strong>7 continued transmitting ad or analytics pings after clicking Reject All and reloading</strong>.</li>
+    </ul>
+
+    <h2>2. Shopify Ecommerce Cohort Observations (N = 53 Accessible Stores)</h2>
+    <ul>
+      <li><strong>30.2% (16/53)</strong> already used server-side proxies (Elevar / Stape) for Meta/GA4, yet client-side session replay (Clarity/Hotjar), TikTok, and Klaviyo scripts frequently bypassed native Shopify privacy banners on reload.</li>
+      <li><strong>Paid ADA Overlays vs Real DOM</strong>: Stores running paid overlays (<code>accessiBe</code>, <code>UserWay</code>) frequently retained 5–10+ unlabeled interactive <code>&lt;button&gt;</code> elements and missing image <code>alt</code> attributes in the mobile DOM.</li>
+    </ul>
+
+    <h2>3. 4-Way Objective Comparison: How to Verify Your Own Site</h2>
+    <table class="bench-table">
+      <thead>
+        <tr>
+          <th>Verification Method</th>
+          <th>Tests <code>Sec-GPC: 1</code> &amp; Reject Reload?</th>
+          <th>Detects GTM-Before-CMP Race?</th>
+          <th>Audits DOM Behind ADA Overlays?</th>
+          <th>Typical Cost</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Plugin / CMP Dashboard</strong></td>
+          <td>No (self-reported)</td>
+          <td>No</td>
+          <td>Widget-only</td>
+          <td>$10–$49/mo</td>
+        </tr>
+        <tr>
+          <td><strong>Manual Chrome DevTools Audit</strong></td>
+          <td>Only if engineer spoofs GPC cleanly</td>
+          <td>Yes (manual diff)</td>
+          <td>Manual Lighthouse/axe</td>
+          <td>$150–$300/hr</td>
+        </tr>
+        <tr>
+          <td><strong>Enterprise Proxy (Freshpaint / OneTrust)</strong></td>
+          <td>Yes (managed proxy)</td>
+          <td>Yes</td>
+          <td>No</td>
+          <td>$500–$2,500+/mo</td>
+        </tr>
+        <tr>
+          <td><strong>TagProof 3-State Forensic Audit</strong></td>
+          <td><strong>Yes (Cold + GPC + Reject HAR)</strong></td>
+          <td><strong>Yes (<code>gtm.js</code> + <code>pysOptions</code>)</strong></td>
+          <td><strong>Yes (+ <code>robots.txt</code> AI Bots)</strong></td>
+          <td><strong>$39 one-time (No sub)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="text-align:center;">
+      <h3 style="margin-top:0;">Test your own store or clinic URL in 30 seconds</h3>
+      <p class="muted">Get a free risk score &amp; top smoking guns instantly — unlock the full PDF + raw Chrome DevTools <code>.har</code> files only if you need them.</p>
+      <a href="/" class="btn btn-primary">Run Free 3-State Browser Audit &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Automated public browser observation only. Zero PHI or private data accessed. Not legal advice.</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "";
+      var base = isLocal ? "" : "https://unwoven-pretender-tidal.ngrok-free.dev";
+      fetch(base + "/api/event", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" },
+        body: JSON.stringify({ event: "page_view", page: location.hostname + location.pathname, referrer: document.referrer || "" }),
+        keepalive: true
+      }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>

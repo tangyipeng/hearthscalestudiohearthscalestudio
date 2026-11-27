@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CookieYes vs Osano vs OneTrust vs Complianz (2026): Why 66.7% Still Leaked Pixels — TagProof</title>
+  <meta name="description" content="Why websites paying for CookieYes, Osano, OneTrust, Cookiebot, or Complianz still fail Cold Load, Sec-GPC: 1, and Reject All browser HAR tests — and how to verify your CMP." />
+  <link rel="canonical" href="https://audit.hearthscalestudio.com/compare/cmp-audit-comparison.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .article { max-width: 820px; margin: 42px auto 64px; }
+    .article h1 { font-size: clamp(26px, 3.8vw, 38px); }
+    .article h2 { font-size: 20px; margin: 28px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .article p, .article li { color: #cbd5e1; font-size: 15px; }
+    .cmp-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13.5px; }
+    .cmp-table th, .cmp-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    .cmp-table th { background: var(--surface-2); color: #f8fafc; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why do Osano, OneTrust, CookieYes, and Complianz still allow Meta Pixel or GA4 to fire?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In an anonymized 2026 audit of 72 US medical websites, 66.7% (6 of 9) of sites running paid CMPs were bypassed due to implementation defects rather than missing UI banners: specifically Google Tag Manager loading earlier in head than the CMP script (4 sites), WordPress PixelYourSite hardcoding consent defaults to granted (2 sites), or tags inside GTM left on Not set."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I test whether my CookieYes, Cookiebot, Osano, or OneTrust banner actually blocks pixels?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Do not rely on the CMP's own dashboard. Test your live URL across Cold Load, California Sec-GPC: 1, and clicking Reject All followed by a full page reload in Chrome DevTools Network tab, or run an automated 30-second 3-state HAR check at TagProof (audit.hearthscalestudio.com)."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span><span class="brand-name">TagProof</span><span class="brand-tag">HAR FORENSICS</span></a>
+      <nav class="nav">
+        <a href="/">Run Free 30s Audit</a>
+        <a href="/benchmarks/2026-pixel-cmp-ada-audit.html">2026 Benchmark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article">
+    <div class="eyebrow">2026 CMP Verification Study &middot; Implementation Failure Modes</div>
+    <h1>CookieYes vs. Osano vs. OneTrust vs. Complianz: Why 66.7% of Paid CMP Setups Still Leaked</h1>
+    <p class="lead">
+      Buying a reputable Consent Management Platform is only half the battle. In our 2026 headless Chromium HAR benchmark (N = 125 US sites), <strong>6 out of 9 healthcare sites paying for a CMP</strong> still fired Meta Pixel, TikTok, Clarity, or GA4 pre-consent — and <strong>7 out of 9 clickable "Reject All" banners</strong> still fired trackers after reload.
+    </p>
+
+    <h2>Common Failure Points Across Major CMPs</h2>
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th>Failure Pattern</th>
+          <th>How It Happens</th>
+          <th>How to Catch It</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. GTM Loads Before CMP</strong></td>
+          <td><code>gtm.js</code> sits at script #8 while <code>osano.js</code> / <code>onetrust</code> sits at #22</td>
+          <td>Inspect <code>&lt;head&gt;</code> script order + Cold Load <code>.har</code></td>
+        </tr>
+        <tr>
+          <td><strong>2. WordPress <code>PixelYourSite</code> Override</strong></td>
+          <td><code>pysOptions</code> hardcodes <code>ad_storage: granted</code> despite Complianz/CookieYes</td>
+          <td>Parse <code>var pysOptions</code> + verify Consent Mode defaults</td>
+        </tr>
+        <tr>
+          <td><strong>3. GTM Tags Left on "Not Set"</strong></td>
+          <td>Meta / Clarity tags lack explicit Consent Overview gating rules</td>
+          <td>Test <code>Sec-GPC: 1</code> + Click "Reject All" + Hard Reload</td>
+        </tr>
+        <tr>
+          <td><strong>4. Legacy Inline Theme Snippets</strong></td>
+          <td>Old <code>fbq()</code> or <code>clarity.ms</code> pasted in <code>theme.liquid</code> / <code>header.php</code></td>
+          <td>Inspect post-reject Network tab + static HTML script inventory</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="text-align:center;">
+      <h3 style="margin-top:0;">Verify your live CMP setup in 30 seconds (Independent of your CMP dashboard)</h3>
+      <a href="/" class="btn btn-primary">Run Free 3-State CMP Audit &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Independent technical observation only. Not legal advice. &middot; <a href="/compare/freshpaint-alternative.html">Freshpaint vs One-Time Audit</a> &middot; <a href="/guides/shopify-cipa-pixel-audit.html">Shopify CIPA Guide</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "";
+      var base = isLocal ? "" : "https://unwoven-pretender-tidal.ngrok-free.dev";
+      fetch(base + "/api/event", { method: "POST", headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" }, body: JSON.stringify({ event: "page_view", page: location.hostname + location.pathname, referrer: document.referrer || "" }), keepalive: true }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>
